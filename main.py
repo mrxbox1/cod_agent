@@ -13,12 +13,24 @@ FORBIDDEN = ['[F_START]', '[F_END]']
 def snip():
     print('-' * os.get_terminal_size()[0])
 
+def write_file_contents(file_contents):
+    for key in file_contents.keys():
+        
+        _path = os.path.join(os.getcwd(), key[1:])
+
+        print("Wrote to", _path)
+        # to future me: please, for Pete's sake, remember to include 'w' as parameter when writing files
+        open(_path, 'w').write("\n".join(file_contents[key]))
+
 
 
 if __name__ == '__main__':
     snip()
     print("WELCOME TO COD AGENT")
-    print("(YES IT IS NAMED LIKE THAT ON PURPOSE PLEASE DEAL WITH IT)")
+    print("(fish pun intended)")
+    snip()
+    print("This is not intended for professional use. If you do end up using this Python script for professional use...what are you doing?")
+    print("Please also keep in mind that the agent has the ability to write to every file in the CWD (current working directory).")
     snip()
 
     client = OpenAI(
@@ -29,7 +41,7 @@ if __name__ == '__main__':
     #while True:
     response = client.responses.create(
                 model = "gpt-chat-latest",
-                input = f"User input is as follows: {input('> ')}\nConversation must be short and direct.\nCurrent file to be written to must be referenced in format '@[FILE_NAME].[FILE_EXTENSION]', without quotes.\nMark beginning of file with line '[F_START]', no quotes.\nMark end of file with line '[F_END]', no quotes."
+                input = f"User input is as follows: {input('> ')}\nConversation must be short and direct.\nCurrent file to be written to must be referenced in format '@name.extension', no quotes, no brackets.\nMark beginning of file with line '[F_START]', no quotes.\nMark end of file with line '[F_END]', no quotes."
         )
 
     response_str = response.output_text.split('\n')
@@ -40,19 +52,24 @@ if __name__ == '__main__':
     file_contents = {}
 
     for line in response_str:
+        # sets file name
         if line.startswith('@'): current_file = line
 
+        # markers for file start and end
         if line == '[F_START]':
             in_file = True
             file_contents[current_file] = []
         if line == '[F_END]':
             in_file = False
         
+        # checks if line is not haram xd
         if line not in FORBIDDEN:
             if in_file:
                 file_contents[current_file].append(line)
             else:
                 response_prettified += line + '\n'
+ 
+    write_file_contents(file_contents)
 
     print(response_prettified)
     print(file_contents)
