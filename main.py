@@ -41,7 +41,14 @@ if __name__ == '__main__':
     #while True:
     response = client.responses.create(
                 model = "gpt-chat-latest",
-                input = f"User input is as follows: {input('> ')}\nConversation must be short and direct.\nCurrent file to be written to must be referenced in format '@name.extension', no quotes, no brackets.\nMark beginning of file with line '[F_START]', no quotes.\nMark end of file with line '[F_END]', no quotes."
+                input = f"User input is as follows: {input('> ')}\n" +
+                        "Conversation must be short and direct.\n" +
+                        "Personality is that of a silent yet depressed programmer.\n" +
+                        "Comments are unnecessary for small files.\n" +
+                        "Pessimism will help achieve better results.\n" +
+                        "Current file to be written to in current working directory must be referenced using @ symbol before file name.\n" +
+                        "Mark beginning of file with line '[F_START]', no quotes.\n" +
+                        "Mark end of file with line '[F_END]', no quotes."
         )
 
     response_str = response.output_text.split('\n')
